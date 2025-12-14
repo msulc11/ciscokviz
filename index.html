@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Essentials - Precvičovanie otázok</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>IT Essentials Quiz</h1>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-label">Otázka:</span>
+                    <span id="currentQuestion">1</span>/<span id="totalQuestions">352</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Skóre:</span>
+                    <span id="score">0</span>/<span id="answered">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-number">Otázka <span id="questionNum">1</span></div>
+                <div class="question-text" id="questionText">Načítavam otázku...</div>
+                
+                <div class="options" id="optionsContainer">
+                    <!-- Options will be loaded dynamically -->
+                </div>
+
+                <div class="explanation" id="explanation" style="display: none;">
+                    <h4>Vysvetlenie:</h4>
+                    <p id="explanationText"></p>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()">
+                    ← Predchádzajúca
+                </button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                    Ďalšia →
+                </button>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-reset" onclick="resetQuiz()">🔄 Resetovať kvíz</button>
+                <button class="btn btn-results" onclick="showResults()">📊 Zobraziť výsledky</button>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="resultsModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Výsledky kvízu</h2>
+            <div class="results-summary">
+                <div class="result-item">
+                    <div class="result-value" id="finalScore">0</div>
+                    <div class="result-label">Správne odpovede</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="finalTotal">0</div>
+                    <div class="result-label">Celkovo odpovedané</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-value" id="finalPercentage">0%</div>
+                    <div class="result-label">Úspešnosť</div>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="closeModal()">Zavrieť</button>
+        </div>
+    </div>
+
+    <script src="questions_full.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
